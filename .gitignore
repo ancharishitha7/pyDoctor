@@ -1,4 +1,5 @@
-﻿.venv/
+﻿.env
+.venv/
 __pycache__/
-*.egg-info/
-.env
+*.pyc
+pydoctor_report.html
