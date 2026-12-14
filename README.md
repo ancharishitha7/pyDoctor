@@ -7,7 +7,7 @@ PyDoctor is a command-line developer utility that inspects a Python project and 
 - **Project detection:** checks for common Python project indicators.
 - **Setup checks:** looks for a virtual environment and dependency manifest.
 - **Project scoring:** evaluates virtual environment, dependencies, Git repository, environment file, tests, and README presence.
-- **Code overview:** reports the number of top-level Python files and lines of code.
+- **Code overview:** reports the number of Python files and lines of code, excluding common generated and environment folders.
 - **Security hygiene check:** checks whether a `.gitignore` file exists.
 - **Recommendations:** displays suggestions based on the checks.
 - **HTML report:** generates a report containing the project name, score, and check details.
@@ -77,7 +77,7 @@ pydoctor report ../sample-project
 
 | Command | Purpose |
 | --- | --- |
-| `pydoctor scan <path>` | Runs project detection, setup checks, code overview, security hygiene check, and recommendations. |
+| `pydoctor scan <path>` | Runs project detection, the full weighted checklist, code overview, security hygiene check, and recommendations. |
 | `pydoctor score <path>` | Calculates a weighted score from the configured project checks. |
 | `pydoctor report <path>` | Calculates the score and generates an HTML report. |
 
@@ -85,7 +85,7 @@ If no command is supplied, the CLI prints usage instructions.
 
 ## How the score works
 
-The scoring command uses weighted checks for:
+The score is calculated from these weighted checks:
 
 - Virtual environment — 15 points
 - Dependency manifest — 15 points
@@ -94,7 +94,7 @@ The scoring command uses weighted checks for:
 - Tests — 15 points
 - README documentation — 10 points
 
-The configured checks total 80 possible points. Treat the result as a project-setup indicator, not a formal security certification or a measure of code correctness.
+The weights total 80 possible points. PyDoctor converts the earned weighted points into a percentage from 0 to 100, so results are comparable even if the configured total weight changes. Treat the result as a project-setup indicator, not a formal security certification or a measure of code correctness.
 
 ## Project layout
 
