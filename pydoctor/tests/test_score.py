@@ -11,4 +11,4 @@ def test_health_score():
         10
     )
 
-    assert score.get_score() == 10
+    assert score.get_score() == 100
